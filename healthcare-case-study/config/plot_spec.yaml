@@ -56,18 +56,21 @@ charts:
       trend: "Least-squares trend"
   line:
     file: 02_line
-    title: "Health Outcomes and Out-of-Pocket Share: the Philippines vs the East Asia and Pacific Median, 2000 to 2023"
+    title: "The Philippines vs Other East Asia and Pacific Economies, 2000 to 2023"
     x_label: "Year"
-    panels:                 # small multiples, one y-axis each
-      - {column: life_exp, label: "Life expectancy (years)"}
-      - {column: u5_mort, label: "Under-5 mortality (per 1,000 live births)"}
-      - {column: oop_share, label: "Out-of-pocket share of health spending (%)"}
+    panels:                 # small multiples, one y-axis each (titles above each panel)
+      - {column: life_exp, label: "Life expectancy\n(years)"}
+      - {column: u5_mort, label: "Under-5 mortality\n(per 1,000 live births)"}
+      - {column: oop_share, label: "Out-of-pocket share\nof health spending (%)"}
+    focus: PHL             # compared with the median of the other economies (focus excluded)
     focus_label: "Philippines"
-    comparison_label: "East Asia & Pacific median"
-    band_label: "Interquartile range"
-    events:
-      - {start: 2019, end: 2019, label: "UHC Act"}
-      - {start: 2020, end: 2021, label: "COVID-19"}
+    comparison_label: "Median, other economies"
+    band_label: "Interquartile range, other economies"
+    caption: "Other economies: the 18 East Asia and Pacific economies above 1 million people besides the Philippines, those with data in each year (15 to 18)."
+    events:                 # each event gets a legend entry
+      - {start: 2019, end: 2019, label: "UHC Act (2019)"}           # dashed vertical line
+      - {start: 2020, end: 2021, label: "COVID-19 (2020 to 2021)"}  # grey band
+    event_fill: "#efefef"   # the diverging midpoint grey, neutral
   heatmap:
     file: 03_heatmap
     title: "Spearman Correlation of Healthcare System Indicators and Health Outcomes"
