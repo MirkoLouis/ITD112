@@ -1,0 +1,29 @@
+# Single source of the WDI indicator list. Read by the T02 coverage
+# check (python/check_coverage.py) and by the T07 fetch scripts in R and
+# Python, so the list is never copied by hand.
+
+source: World Bank World Development Indicators (WDI), CC BY 4.0
+years: [2000, 2023]
+latest_window: [2019, 2023]   # cross-sectional files take each country's latest value here
+coverage_threshold_pct: 80    # drop an indicator when fewer countries have it
+population_threshold: 1000000 # East Asia and Pacific economies above this population
+focus_country: PHL            # always included, whatever its population
+
+# An entry with "dropped" stays in the T02 coverage report but is left
+# out of the data dictionary and of every fetched or processed file.
+indicators:
+  - {group: Outcome, short_name: life_exp, wdi_code: SP.DYN.LE00.IN, unit: "years"}
+  - {group: Outcome, short_name: u5_mort, wdi_code: SH.DYN.MORT, unit: "deaths per 1,000 live births"}
+  - {group: Outcome, short_name: mat_mort, wdi_code: SH.STA.MMRT, unit: "deaths per 100,000 live births"}
+  - {group: Outcome, short_name: tb_inc, wdi_code: SH.TBS.INCD, unit: "cases per 100,000 people"}
+  - {group: Outcome, short_name: ncd_mort, wdi_code: SH.DYN.NCOM.ZS, unit: "% probability of dying between ages 30 and 70"}
+  - {group: Financing, short_name: che_pc, wdi_code: SH.XPD.CHEX.PP.CD, unit: "current international $ (PPP) per person"}
+  - {group: Financing, short_name: che_gdp, wdi_code: SH.XPD.CHEX.GD.ZS, unit: "% of GDP"}
+  - {group: Financing, short_name: oop_share, wdi_code: SH.XPD.OOPC.CH.ZS, unit: "% of current health expenditure"}
+  - {group: Workforce, short_name: physicians, wdi_code: SH.MED.PHYS.ZS, unit: "per 1,000 people"}
+  - {group: Workforce, short_name: nurses, wdi_code: SH.MED.NUMW.P3, unit: "per 1,000 people",
+     dropped: "T02: 78.9% coverage 2019-2023 (15 of 19; no value for HKG, MNG, PRK, VNM), below the 80% rule"}
+  - {group: Services, short_name: dpt3, wdi_code: SH.IMM.IDPT, unit: "% of children ages 12-23 months"}
+  - {group: Determinant, short_name: water_basic, wdi_code: SH.H2O.BASW.ZS, unit: "% of population"}
+  - {group: Determinant, short_name: sanit_basic, wdi_code: SH.STA.BASS.ZS, unit: "% of population"}
+  - {group: Determinant, short_name: gdp_pc_ppp, wdi_code: NY.GDP.PCAP.PP.KD, unit: "constant 2021 international $ (PPP) per person"}
