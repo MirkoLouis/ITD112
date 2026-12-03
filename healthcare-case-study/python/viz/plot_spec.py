@@ -3,6 +3,10 @@
 Loads config/plot_spec.yaml and turns it into a matplotlib theme,
 colormaps and a save function, so every Python figure uses the same
 colours, size and resolution as its R counterpart (R/plot_spec.R).
+
+Chart checklist: every colour or line encoding gets a legend entry;
+render and compare with the R version before review; no bare y/n YAML
+keys in the spec (R's yaml package reads them as booleans).
 """
 
 from pathlib import Path
@@ -68,6 +72,16 @@ def new_figure(spec: dict, **subplot_args):
     figure = spec["figure"]
     return plt.subplots(figsize=(figure["width_in"], figure["height_in"]),
                         layout="constrained", **subplot_args)
+
+
+def marker_area(spec: dict) -> float:
+    """matplotlib marker area (points squared) for the spec's diameter."""
+    return spec["figure"]["point_size_pt"] ** 2
+
+
+def dollar_label(value: float) -> str:
+    """Tick label such as "$1,000" for a log-scaled dollar axis."""
+    return f"${value:,.0f}"
 
 
 def reserve_label_margin(fig, spec: dict) -> None:

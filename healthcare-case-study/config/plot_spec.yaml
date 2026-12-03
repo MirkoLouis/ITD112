@@ -33,19 +33,27 @@ figure:
   dpi: 300
   base_font_size: 11
   line_width_pt: 1.5
-  point_size_pt: 3
+  point_size_pt: 6          # marker diameter in points
   label_margin_pt: 150      # right margin kept free for direct labels at line ends
 
 charts:
   scatter:
     file: 01_scatter
     title: "Health Spending per Capita vs Life Expectancy, East Asia and Pacific"
-    x: che_pc_log10
-    y: life_exp
-    x_label: "Health expenditure per capita, PPP (current international $, log10 scale)"
+    # Not "x"/"y": R's yaml package reads a bare y key as boolean TRUE
+    x_column: che_pc        # drawn on a log10 axis with dollar tick labels
+    y_column: life_exp
+    x_breaks: [100, 300, 1000, 3000, 10000]
+    x_label: "Health expenditure per capita, PPP (current international $, log scale)"
     y_label: "Life expectancy at birth (years)"
-    trend: linear           # geom_smooth(method = "lm") / sns.regplot trend line
-    label: [PHL]            # always labelled; outliers are labelled in T09/T10
+    caption: "Latest value 2019 to 2023 per economy. Hong Kong SAR and North Korea have no health expenditure data. Line: least-squares fit of life expectancy on log10 spending."
+    trend: linear           # least squares of y on log10(x); no confidence band in either language
+    label: [PHL]            # always labelled
+    label_outliers: 3       # plus the 3 economies with the largest absolute residual from the trend
+    legend:                 # bottom legend in both languages
+      focus: "Philippines"
+      context: "Other economies"
+      trend: "Least-squares trend"
   line:
     file: 02_line
     title: "Health Outcomes and Out-of-Pocket Share: the Philippines vs the East Asia and Pacific Median, 2000 to 2023"
@@ -73,7 +81,7 @@ charts:
     title: "Hierarchical Clustering of East Asia and Pacific Economies"
     x_label: "Indicator (z-score)"
     y_label: "Economy"
-    limits: [-3, 3]         # colour scale for z-scores, centred on 0
+    limits: [-3.5, 3.5]     # colour scale for z-scores, centred on 0 (data range -3.31 to 2.14)
 
 clustering:
   distance: euclidean

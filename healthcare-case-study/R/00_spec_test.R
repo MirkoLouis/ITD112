@@ -38,45 +38,48 @@ regional_summary <- function(panel, column) {
 
 main <- function() {
     spec <- load_plot_spec(PROJECT_DIR)
-    colors <- spec$colors
-    test <- spec$spec_test
-    line <- spec$charts$line
+    colors <- spec[["colors"]]
+    test <- spec[["spec_test"]]
+    line <- spec[["charts"]][["line"]]
 
     panel <- read_csv(file.path(PROJECT_DIR, "data", "processed", "panel_eap.csv"),
                       na = "", show_col_types = FALSE, progress = FALSE)
-    summary <- regional_summary(panel, test$column)
+    summary <- regional_summary(panel, test[["column"]])
     philippines <- panel %>%
-        filter(iso3 == "PHL", !is.na(.data[[test$column]])) %>%
-        transmute(year, value = .data[[test$column]])
+        filter(iso3 == "PHL", !is.na(.data[[test[["column"]]]])) %>%
+        transmute(year, value = .data[[test[["column"]]]])
 
     # Series names map to spec colours through one manual scale
-    series_colors <- setNames(c(colors$comparison, colors$focus),
-                              c(line$comparison_label, line$focus_label))
+    series_colors <- setNames(c(colors[["comparison"]], colors[["focus"]]),
+                              c(line[["comparison_label"]], line[["focus_label"]]))
     ends <- bind_rows(
-        summary %>% slice_max(year) %>% transmute(year, value = median, series = line$comparison_label),
-        philippines %>% slice_max(year) %>% mutate(series = line$focus_label)
+        summary %>% slice_max(year) %>% transmute(year, value = median, series = line[["comparison_label"]]),
+        philippines %>% slice_max(year) %>% mutate(series = line[["focus_label"]])
     )
 
     plot <- ggplot() +
-        geom_ribbon(data = summary, aes(x = year, ymin = q1, ymax = q3, fill = line$band_label),
-                    alpha = colors$band_alpha) +
-        geom_line(data = summary, aes(x = year, y = median, colour = line$comparison_label),
+        geom_ribbon(data = summary, aes(x = year, ymin = q1, ymax = q3, fill = line[["band_label"]]),
+                    alpha = colors[["band_alpha"]]) +
+        geom_line(data = summary, aes(x = year, y = median, colour = line[["comparison_label"]]),
                   linewidth = line_width(spec)) +
-        geom_line(data = philippines, aes(x = year, y = value, colour = line$focus_label),
+        geom_line(data = philippines, aes(x = year, y = value, colour = line[["focus_label"]]),
                   linewidth = line_width(spec)) +
         # Direct labels at the line ends, in text colour
         geom_text(data = ends, aes(x = year, y = value, label = series), hjust = -0.05,
-                  colour = colors$text, size = spec$figure$base_font_size / .pt) +
+                  colour = colors[["text"]], size = spec[["figure"]][["base_font_size"]] / .pt) +
         scale_colour_manual(values = series_colors, name = NULL) +
-        scale_fill_manual(values = setNames(colors$comparison, line$band_label), name = NULL) +
+        scale_fill_manual(values = setNames(colors[["comparison"]], line[["band_label"]]), name = NULL) +
         scale_x_continuous(expand = expansion(mult = c(0.02, 0.02))) +
         # Let the direct labels run into the right margin instead of clipping
         coord_cartesian(clip = "off") +
-        labs(title = test$title, x = line$x_label, y = test$y_label) +
+        # Explicit legend order (band, median, Philippines) as in Python; ggplot2
+        # otherwise orders guides by an internal hash of the mappings
+        guides(fill = guide_legend(order = 1), colour = guide_legend(order = 2)) +
+        labs(title = test[["title"]], x = line[["x_label"]], y = test[["y_label"]]) +
         theme_spec(spec) +
-        theme(plot.margin = margin(5.5, spec$figure$label_margin_pt, 5.5, 5.5))
+        theme(plot.margin = margin(5.5, spec[["figure"]][["label_margin_pt"]], 5.5, 5.5))
 
-    path <- save_spec(plot, test$file, spec, PROJECT_DIR)
+    path <- save_spec(plot, test[["file"]], spec, PROJECT_DIR)
     cat(sprintf("Wrote %s\n", sub(paste0(PROJECT_DIR, "/"), "", path, fixed = TRUE)))
 }
 
