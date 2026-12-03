@@ -105,6 +105,18 @@ charts:
     x_label: "Indicator (z-score)"
     y_label: "Economy"
     limits: [-3.5, 3.5]     # colour scale for z-scores, centred on 0 (data range -3.31 to 2.14)
+    legend_title: "z-score"
+    log10_suffix: " (log10)"  # appended to the indicator label of a *_log10 column
+    # Rows and columns both clustered (owner decision); the row tree is cut
+    # into groups shown as a coloured strip with a legend entry each
+    groups: 4               # owner decision: k = 4
+    group_order_column: gdp_pc_ppp_log10  # Group 1 has the highest mean, so numbering never depends on leaf order
+    group_legend_title: "Ward group"
+    # Categorical slots 3, 4, 5 and 7 (aqua, yellow, magenta, violet): kept
+    # apart from the blue/red cell scale; validated (CVD delta E >= 11.8);
+    # below 3:1 on white, so every group also has a legend entry
+    group_colors: ["#00b894", "#f2a600", "#ee7fac", "#6a4ce2"]
+    caption: "17 economies (Hong Kong SAR and North Korea lack data); latest value 2019 to 2023, each indicator as a z-score across economies. Euclidean distance, Ward linkage on rows and columns; groups numbered by mean GDP per capita, highest first."
 
 clustering:
   distance: euclidean

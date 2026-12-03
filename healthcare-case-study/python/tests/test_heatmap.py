@@ -26,6 +26,8 @@ from wdi_common import active_indicators, load_config  # noqa: E402
 PROJECT_DIR = PYTHON_DIR.parent
 # R snippet: source the heatmap script's functions without running main(),
 # then print the full Spearman matrix as CSV with 15 significant digits
+# (eval runs only the parsed expressions of this repo's own R script, never
+# outside input)
 R_PARITY = '''
 source(file.path("R", "wdi_common.R")); activate_renv(".")
 exprs <- parse(file.path("R", "12_heatmap.R"))
