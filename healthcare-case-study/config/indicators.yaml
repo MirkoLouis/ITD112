@@ -1,6 +1,6 @@
-# Single source of the WDI indicator list. Read by the T02 coverage
-# check (python/check_coverage.py) and by the T07 fetch scripts in R and
-# Python, so the list is never copied by hand.
+# Single source of the WDI indicator list and cleaning settings. Read by
+# the T02 coverage check, the T07 fetch scripts and the T08 cleaning
+# scripts in R and Python, so nothing is copied by hand.
 
 source: World Bank World Development Indicators (WDI), CC BY 4.0
 years: [2000, 2023]
@@ -8,6 +8,9 @@ latest_window: [2019, 2023]   # cross-sectional files take each country's latest
 coverage_threshold_pct: 80    # drop an indicator when fewer countries have it
 population_threshold: 1000000 # East Asia and Pacific economies above this population
 focus_country: PHL            # always included, whatever its population
+region_name: East Asia & Pacific  # World Bank region name in the snapshot's countries file
+raw_snapshot: "2026-12-03"    # T07 snapshot the T08 cleaning reads (data/raw/wdi_<date>.csv)
+log10_columns: [che_pc, gdp_pc_ppp]  # cleaning rule 3: log10 copies for the scatterplot, model and cluster map
 
 # An entry with "dropped" stays in the T02 coverage report but is left
 # out of the data dictionary and of every fetched or processed file.

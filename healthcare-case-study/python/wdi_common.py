@@ -23,7 +23,8 @@ def load_config(path: Path = CONFIG_PATH) -> dict:
     """Read the indicator config and check the keys the scripts rely on."""
     config = yaml.safe_load(path.read_text(encoding="utf-8"))
     required = {"years", "latest_window", "coverage_threshold_pct",
-                "population_threshold", "focus_country", "indicators"}
+                "population_threshold", "focus_country", "indicators",
+                "region_name", "raw_snapshot", "log10_columns"}
     missing_keys = required - config.keys()
     # Fail early with a clear message instead of a KeyError later
     if missing_keys:
