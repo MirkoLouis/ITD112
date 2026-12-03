@@ -1,0 +1,14 @@
+indicator,description,unit,n,missing,mean,sd,min,q1,median,q3,max,min_economy,max_economy
+life_exp,"Life expectancy at birth, total (years)",years,19,0,75.438030,6.448851,66.134000,70.250500,74.588000,82.404878,85.247317,Papua New Guinea,"Hong Kong SAR, China"
+u5_mort,"Mortality rate, under-5 (per 1,000 live births)","deaths per 1,000 live births",18,1,17.355556,14.423275,2.400000,5.200000,15.700000,25.025000,49.200000,Japan,Timor-Leste
+mat_mort,"Maternal mortality ratio (modeled estimate, per 100,000 live births)","deaths per 100,000 live births",18,1,71.833333,69.694501,2.000000,9.250000,44.500000,130.750000,192.000000,Australia,Timor-Leste
+tb_inc,"Incidence of tuberculosis (per 100,000 people)","cases per 100,000 people",18,1,228.427778,222.199682,6.200000,43.750000,140.500000,433.000000,647.000000,Australia,Papua New Guinea
+ncd_mort,"Mortality from CVD, cancer, diabetes or CRD between exact ages 30 and 70 (%)",% probability of dying between ages 30 and 70,18,1,18.872222,7.672472,6.900000,11.350000,20.100000,23.925000,31.900000,"Korea, Rep.",Philippines
+che_pc,"Current health expenditure per capita, PPP (current international $)",current international $ (PPP) per person,17,2,2238.647783,2590.054300,123.253988,416.590668,1066.754293,4797.575013,7690.824993,Lao PDR,Australia
+che_gdp,Current health expenditure (% of GDP),% of GDP,17,2,5.886490,2.920190,1.326516,4.457484,4.617068,8.565069,10.739795,Lao PDR,Japan
+oop_share,Out-of-pocket expenditure (% of current health expenditure),% of current health expenditure,17,2,31.330274,18.962377,6.993334,12.595475,31.753819,44.360062,71.125893,Timor-Leste,Myanmar
+physicians,"Physicians (per 1,000 people)","per 1,000 people",17,2,1.791118,1.436051,0.061000,0.541000,1.107000,2.834000,4.130000,Papua New Guinea,Mongolia
+dpt3,"Immunization, DPT (% of children ages 12-23 months)",% of children ages 12-23 months,18,1,85.444444,16.128974,35.000000,83.000000,90.500000,96.000000,99.000000,Papua New Guinea,"Korea, Dem. People's Rep."
+water_basic,People using at least basic drinking water services (% of population),% of population,19,0,92.302315,11.408905,52.335917,87.649655,96.088341,99.974828,100.000000,Papua New Guinea,"Hong Kong SAR, China; New Zealand; Singapore; Thailand"
+sanit_basic,People using at least basic sanitation services (% of population),% of population,19,0,86.678414,18.308623,23.225791,82.587677,94.089863,99.392133,100.000000,Papua New Guinea,Australia; New Zealand; Singapore
+gdp_pc_ppp,"GDP per capita, PPP (constant 2021 international $)",constant 2021 international $ (PPP) per person,18,1,31426.888647,32189.957496,4206.378347,8753.750176,18734.067284,49041.244977,130296.843789,Papua New Guinea,Singapore
