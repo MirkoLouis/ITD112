@@ -46,10 +46,18 @@ You don't need to activate `.venv` to use these two commands. Activate it only t
 
 ## Run Order
 
-1. **R scripts** in `R/`: download and clean WDI data, then draw `figures/r/`.
-2. **Python scripts** in `python/`: draw the same charts into `figures/py/` from `config/plot_spec.yaml`.
-3. **Model** in `model/`: train, evaluate and explain, writing to `figures/model/`.
-4. **Streamlit**:
+1. **Raw snapshot** (already done; repeat only if the group agrees on a new download). With `.venv` active:
+
+   ```
+   python python/fetch.py
+   Rscript R/01_fetch.R
+   ```
+
+   `fetch.py` downloads the frozen indicator list from `config/indicators.yaml` for all 217 WDI economies, 2000 to 2023, and writes `data/raw/wdi_<date>.csv`, `data/raw/wdi_countries_<date>.csv` and a manifest with checksums. It never overwrites an existing snapshot. `01_fetch.R` downloads the same data with the WDI package and exits with an error unless it matches the snapshot. Both languages clean from this one snapshot.
+2. **R scripts** in `R/`: clean the snapshot, then draw `figures/r/`.
+3. **Python scripts** in `python/`: clean the snapshot the same way and draw the same charts into `figures/py/` from `config/plot_spec.yaml`.
+4. **Model** in `model/`: train, evaluate and explain, writing to `figures/model/`.
+5. **Streamlit**:
 
    ```
    python run.py start
