@@ -17,5 +17,13 @@ node_modules/
 # OS
 .DS_Store
 
-# Local agent instructions
+# AI assistant files: kept local only, never committed
 CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+AI_DISCLOSURE.md
+.claude/
+.superpowers/
+docs/superpowers/
+**/docs/superpowers/

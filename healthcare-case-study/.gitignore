@@ -11,3 +11,8 @@ renv/staging/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local only, not for the public repo: the instructor's guidelines and
+# the owner's decision notes (shared decisions live in the plan doc)
+PROJECT-REPORT-GUIDELINES.md
+docs/decisions.md

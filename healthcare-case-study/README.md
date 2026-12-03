@@ -23,7 +23,7 @@ healthcare-case-study/
 ├── figures/model           model and SHAP figures
 ├── app/                    Streamlit app (Home.py + pages/)
 ├── paper/                  final paper
-└── docs/                   data dictionary, decisions, cleaning and contribution logs
+└── docs/                   data dictionary, cleaning and contribution logs
 ```
 
 ## Quick Start
