@@ -1,0 +1,34 @@
+{
+  "source": "World Bank, World Development Indicators (CC BY 4.0), via wbgapi",
+  "retrieved_utc": "2026-12-03T04:37:13+00:00",
+  "wbgapi_version": "1.0.14",
+  "r_wdi_version_pinned": "2.8.0",
+  "years": [
+    2000,
+    2023
+  ],
+  "indicator_codes": [
+    "SP.DYN.LE00.IN",
+    "SH.DYN.MORT",
+    "SH.STA.MMRT",
+    "SH.TBS.INCD",
+    "SH.DYN.NCOM.ZS",
+    "SH.XPD.CHEX.PP.CD",
+    "SH.XPD.CHEX.GD.ZS",
+    "SH.XPD.OOPC.CH.ZS",
+    "SH.MED.PHYS.ZS",
+    "SH.IMM.IDPT",
+    "SH.H2O.BASW.ZS",
+    "SH.STA.BASS.ZS",
+    "NY.GDP.PCAP.PP.KD"
+  ],
+  "auxiliary_codes": [
+    "SP.POP.TOTL"
+  ],
+  "economies": 217,
+  "rows": 5208,
+  "files": {
+    "wdi_2026-12-03.csv": "750ea79274c27db009d46fe5efeb67fd50359e090ee6db7fd085d4dd04d44729",
+    "wdi_countries_2026-12-03.csv": "e79a8c04dbe7ee92b6a3f161c7c749e4a5f38f7a9a04d6feba46b74110a26442"
+  }
+}
