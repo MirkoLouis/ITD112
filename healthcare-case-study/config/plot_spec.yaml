@@ -36,6 +36,23 @@ figure:
   point_size_pt: 6          # marker diameter in points
   label_margin_pt: 150      # right margin kept free for direct labels at line ends
 
+# Short display names for the 13 indicators, in config/indicators.yaml
+# order (a test checks they match). Used by the heatmap and cluster map.
+indicator_labels:
+  life_exp: "Life expectancy"
+  u5_mort: "Under-5 mortality"
+  mat_mort: "Maternal mortality"
+  tb_inc: "TB incidence"
+  ncd_mort: "NCD mortality, ages 30-70"
+  che_pc: "Health spending per capita"
+  che_gdp: "Health spending, % of GDP"
+  oop_share: "Out-of-pocket share"
+  physicians: "Physicians per 1,000"
+  dpt3: "DPT3 immunization"
+  water_basic: "Basic drinking water"
+  sanit_basic: "Basic sanitation"
+  gdp_pc_ppp: "GDP per capita"
+
 charts:
   scatter:
     file: 01_scatter
@@ -76,9 +93,12 @@ charts:
     title: "Spearman Correlation of Healthcare System Indicators and Health Outcomes"
     x_label: "Indicator"
     y_label: "Indicator"
-    method: spearman
+    method: spearman        # rank correlation; pairwise complete economies per pair
     limits: [-1, 1]
     annotate_decimals: 2
+    layout: lower_triangle  # each pair once, diagonal left out (owner decision)
+    legend_title: "Spearman\ncorrelation"
+    caption: "Latest value 2019 to 2023 per economy, 19 East Asia and Pacific economies. Each pair uses the economies with both values (n = 17 to 19)."
   clustermap:
     file: 04_clustermap
     title: "Hierarchical Clustering of East Asia and Pacific Economies"
