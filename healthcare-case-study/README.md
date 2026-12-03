@@ -2,7 +2,7 @@
 
 ITD112 Final Project, also submitted as the ITD105 final requirement ([MirkoLouis/ITD105](https://github.com/MirkoLouis/ITD105)).
 
-> **Status: scaffold.** The four CSVs in `data/processed/` (`panel_all.csv`, `panel_eap.csv`, `xsec_eap.csv`, `cluster_matrix.csv`) are **stubs** with three fake rows each (`AAA`, `BBB`, `CCC`). They only fix the column layout. No real data has been downloaded yet.
+> **Status:** the raw WDI snapshot (`data/raw/wdi_2026-12-03.csv`) and the four cleaned files in `data/processed/` (`panel_all.csv`, `panel_eap.csv`, `xsec_eap.csv`, `cluster_matrix.csv`) contain real data. The charts, model and dashboard content are still to come.
 
 ## Data Source
 
@@ -15,7 +15,7 @@ healthcare-case-study/
 ├── run.py                  one-command setup and start (python run.py setup | start)
 ├── config/plot_spec.yaml   shared palettes, figure size, chart labels, clustering
 ├── data/raw/               raw WDI pulls (tracked)
-├── data/processed/         analysis-ready CSVs (currently stubs)
+├── data/processed/         analysis-ready CSVs (T08 cleaning output)
 ├── R/                      R scripts (ggplot2, pheatmap)
 ├── python/                 Python scripts; python/viz/ for Seaborn figures
 ├── model/                  predictive model (scikit-learn, SHAP)
@@ -54,8 +54,16 @@ You don't need to activate `.venv` to use these two commands. Activate it only t
    ```
 
    `fetch.py` downloads the frozen indicator list from `config/indicators.yaml` for all 217 WDI economies, 2000 to 2023, and writes `data/raw/wdi_<date>.csv`, `data/raw/wdi_countries_<date>.csv` and a manifest with checksums. It never overwrites an existing snapshot. `01_fetch.R` downloads the same data with the WDI package and exits with an error unless it matches the snapshot. Both languages clean from this one snapshot.
-2. **R scripts** in `R/`: clean the snapshot, then draw `figures/r/`.
-3. **Python scripts** in `python/`: clean the snapshot the same way and draw the same charts into `figures/py/` from `config/plot_spec.yaml`.
+2. **Cleaning** (done; rerun after changing either cleaning script):
+
+   ```
+   python python/clean.py
+   Rscript R/02_clean.R
+   python python/check_clean_match.py
+   ```
+
+   Both scripts read the snapshot named by `raw_snapshot` in `config/indicators.yaml` and write the same four files to `data/processed/`. `check_clean_match.py` runs both into temporary folders and exits with an error unless R, Python and the committed files are byte-identical. `docs/cleaning_log.md` lists every step.
+3. **Charts:** R scripts in `R/` draw `figures/r/`, and Python scripts in `python/` draw the same charts into `figures/py/`, both from the processed files and `config/plot_spec.yaml`.
 4. **Model** in `model/`: train, evaluate and explain, writing to `figures/model/`.
 5. **Streamlit**:
 

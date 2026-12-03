@@ -8,33 +8,18 @@
 # the same missing cells. It writes nothing and exits with status 1 on
 # any mismatch.
 #
-# Run from healthcare-case-study/ (renv activates through .Rprofile):
+# Run from any folder (the project's renv is activated automatically):
 #     Rscript R/01_fetch.R [data/raw/wdi_YYYY-MM-DD.csv]
+# Without a path it checks the snapshot named by raw_snapshot in the config.
 
-# Folder of this script, so paths work from any working directory
-script_dir <- function() {
+# Load the shared helpers from this script's folder (interactive: ./R)
+local({
     file_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
-    # Running interactively: fall back to the working directory
-    if (length(file_arg) == 0) {
-        return(normalizePath("R"))
-    }
-    dirname(normalizePath(sub("^--file=", "", file_arg)))
-}
+    here <- if (length(file_arg) > 0) dirname(normalizePath(sub("^--file=", "", file_arg))) else "R"
+    source(file.path(here, "wdi_common.R"))
+})
 
 PROJECT_DIR <- dirname(script_dir())
-
-# Use the project's renv library even when started from another folder,
-# where .Rprofile (which normally activates renv) is not read
-activate_renv <- function(project_dir) {
-    activate <- file.path(project_dir, "renv", "activate.R")
-    # Already active, or no renv in this project: nothing to do
-    if (nzchar(Sys.getenv("RENV_PROJECT")) || !file.exists(activate)) {
-        return(invisible())
-    }
-    previous <- setwd(project_dir)
-    on.exit(setwd(previous))
-    source(activate)
-}
 activate_renv(PROJECT_DIR)
 
 suppressPackageStartupMessages({
@@ -45,27 +30,25 @@ suppressPackageStartupMessages({
 })
 
 TOLERANCE <- 1e-9
-POPULATION_CODE <- "SP.POP.TOTL"
 
 # Indicator codes in the frozen list (dropped entries skipped) plus population
 active_codes <- function(config) {
-    kept <- Filter(function(indicator) is.null(indicator$dropped), config$indicators)
+    kept <- active_indicators(config)
     c(vapply(kept, function(indicator) indicator$wdi_code, character(1)), POPULATION_CODE)
 }
 
-# Newest snapshot in data/raw unless a path is given on the command line
-snapshot_path <- function(project_dir, args) {
+# The snapshot named in the config unless a path is given on the command line
+snapshot_path <- function(project_dir, config, args) {
     # An explicit path wins
     if (length(args) >= 1) {
         return(normalizePath(args[[1]]))
     }
-    candidates <- list.files(file.path(project_dir, "data", "raw"),
-                             pattern = "^wdi_[0-9]{4}-[0-9]{2}-[0-9]{2}\\.csv$", full.names = TRUE)
-    # Nothing to verify without a Python snapshot
-    if (length(candidates) == 0) {
-        stop("No data/raw/wdi_YYYY-MM-DD.csv found; run python/fetch.py first.")
+    path <- file.path(project_dir, "data", "raw", sprintf("wdi_%s.csv", config$raw_snapshot))
+    # Nothing to verify without the Python snapshot
+    if (!file.exists(path)) {
+        stop(sprintf("%s not found; run python/fetch.py first.", path))
     }
-    sort(candidates, decreasing = TRUE)[[1]]
+    path
 }
 
 # Compare one code column: returns the number of mismatching cells. The
@@ -90,10 +73,10 @@ count_missing_rows <- function(snapshot, fresh, codes) {
 
 main <- function() {
     project_dir <- PROJECT_DIR
-    config <- read_yaml(file.path(project_dir, "config", "indicators.yaml"))
+    config <- load_config(project_dir)
     codes <- active_codes(config)
     years <- unlist(config$years)
-    path <- snapshot_path(project_dir, commandArgs(trailingOnly = TRUE))
+    path <- snapshot_path(project_dir, config, commandArgs(trailingOnly = TRUE))
 
     column_types <- cols(iso3 = col_character(), country = col_character(),
                          year = col_integer(), .default = col_double())
