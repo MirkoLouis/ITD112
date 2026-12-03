@@ -1,5 +1,6 @@
 """Shared helpers for the Streamlit pages: project paths and the
-R-vs-Python side-by-side figure view used by pages 4 to 7."""
+R-vs-Python side-by-side figure view used by pages 4 to 7, and the
+interpretation text under each chart (pages 4 to 8)."""
 
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from PIL import Image
 APP_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = APP_DIR.parent
 FIGURES_DIR = PROJECT_DIR / "figures"
+CONTENT_DIR = APP_DIR / "content"
 
 
 def figure_path(language: str, figure_name: str) -> Path:
@@ -46,3 +48,25 @@ def show_r_vs_python(figure_name: str) -> None:
     # Right column: Python (Matplotlib / Seaborn) output
     with python_column:
         show_figure("Python", figure_path("py", figure_name))
+
+
+def content_path(name: str) -> Path:
+    """Return app/content/<name>.md, refusing any name that would resolve
+    outside the content folder."""
+    base_dir = CONTENT_DIR.resolve()
+    candidate = (base_dir / f"{name}.md").resolve()
+    # Guard against path traversal through the name
+    if not candidate.is_relative_to(base_dir):
+        raise ValueError(f"Content path escapes {base_dir}: {candidate}")
+    return candidate
+
+
+def show_interpretation(name: str) -> None:
+    """Render the interpretation text app/content/<name>.md (written in
+    T15, also the source for the paper's chapter 4), or a placeholder."""
+    path = content_path(name)
+    # Missing text: tell the reader which file is expected
+    if not path.is_file():
+        st.info(f"Interpretation not written yet. Expected at `{path.relative_to(PROJECT_DIR)}`.")
+        return
+    st.markdown(path.read_text(encoding="utf-8"))
