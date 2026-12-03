@@ -1,51 +1,91 @@
 # Shared plot specification read by both the R and Python scripts, so the
-# R and Python versions of each figure match.
+# R and Python versions of each figure use the same colours, size, labels
+# and clustering settings, and the R versus Python comparison is about the
+# tools, not styling. Loaded by R/plot_spec.R and python/viz/plot_spec.py.
+#
+# Colours are explicit hex values (not library palette names), so both
+# languages draw exactly the same colours. The categorical pair was checked
+# with a colourblind-safety validator: focus vs comparison passes every
+# check (CVD delta E 26.6); the orange is 2.88:1 against white, so both
+# lines are always direct-labelled.
 
-palettes:
-  # Sequential palette for magnitudes (one direction, low to high)
-  sequential:
-    name: viridis
-    r: viridis            # ggplot2::scale_*_viridis_c(option = "viridis")
-    python: viridis       # matplotlib / seaborn colormap name
-  # Diverging palette for signed values (correlations, z-scores)
+colors:
+  focus: "#257de0"          # the Philippines
+  comparison: "#f47230"     # East Asia and Pacific median (always direct-labelled)
+  context: "#b3b3b3"        # other economies in the scatterplot
+  band_alpha: 0.2           # interquartile band, drawn in the comparison colour
+  text: "#191919"
+  text_secondary: "#666666"
+  grid: "#e6e6e6"
+  surface: "#ffffff"
+  # Diverging: blue (negative) -> grey midpoint -> red (positive), centred on 0
   diverging:
-    name: RdBu
-    r: RdBu               # RColorBrewer "RdBu", reversed so red = high
-    reverse_in_r: true
-    python: RdBu_r        # matplotlib / seaborn colormap name
+    low: "#257de0"
+    mid: "#efefef"
+    high: "#ec4647"
     center: 0
+  # Sequential: one hue, light (low) -> dark (high), for magnitudes
+  sequential: ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 
 figure:
   width_in: 10
   height_in: 6
   dpi: 300
+  base_font_size: 11
+  line_width_pt: 1.5
+  point_size_pt: 3
+  label_margin_pt: 150      # right margin kept free for direct labels at line ends
 
 charts:
   scatter:
     file: 01_scatter
     title: "Health Spending per Capita vs Life Expectancy, East Asia and Pacific"
-    x_label: "Current health expenditure per capita, PPP (current international $)"
+    x: che_pc_log10
+    y: life_exp
+    x_label: "Health expenditure per capita, PPP (current international $, log10 scale)"
     y_label: "Life expectancy at birth (years)"
+    trend: linear           # geom_smooth(method = "lm") / sns.regplot trend line
+    label: [PHL]            # always labelled; outliers are labelled in T09/T10
   line:
     file: 02_line
-    title: "Life Expectancy, the Philippines vs East Asia and Pacific, 2000 to 2023"
+    title: "Health Outcomes and Out-of-Pocket Share: the Philippines vs the East Asia and Pacific Median, 2000 to 2023"
     x_label: "Year"
-    y_label: "Life expectancy at birth (years)"
+    panels:                 # small multiples, one y-axis each
+      - {column: life_exp, label: "Life expectancy (years)"}
+      - {column: u5_mort, label: "Under-5 mortality (per 1,000 live births)"}
+      - {column: oop_share, label: "Out-of-pocket share of health spending (%)"}
+    focus_label: "Philippines"
+    comparison_label: "East Asia & Pacific median"
+    band_label: "Interquartile range"
+    events:
+      - {start: 2019, end: 2019, label: "UHC Act"}
+      - {start: 2020, end: 2021, label: "COVID-19"}
   heatmap:
     file: 03_heatmap
-    title: "Correlation of Healthcare System Indicators and Health Outcomes"
+    title: "Spearman Correlation of Healthcare System Indicators and Health Outcomes"
     x_label: "Indicator"
     y_label: "Indicator"
+    method: spearman
+    limits: [-1, 1]
+    annotate_decimals: 2
   clustermap:
     file: 04_clustermap
     title: "Hierarchical Clustering of East Asia and Pacific Economies"
     x_label: "Indicator (z-score)"
     y_label: "Economy"
+    limits: [-3, 3]         # colour scale for z-scores, centred on 0
 
 clustering:
   distance: euclidean
   linkage: ward
-  r_method: ward.D2       # pheatmap clustering_method / stats::hclust
-  python_method: ward     # seaborn.clustermap(method = "ward")
-  input: z_scored         # cluster_matrix.csv is already z-scored
-  scaling: none           # pheatmap scale = "none"; seaborn z_score = None, standard_scale = None
+  r_method: ward.D2         # pheatmap clustering_method / stats::hclust
+  python_method: ward       # seaborn.clustermap(method = "ward")
+  input: z_scored           # cluster_matrix.csv is already z-scored
+  scaling: none             # pheatmap scale = "none"; seaborn z_score = None, standard_scale = None
+
+# T03 test plot: proves both languages read this file and save correctly
+spec_test:
+  file: 00_spec_test
+  title: "Plot Spec Test: Life Expectancy, the Philippines vs the East Asia and Pacific Median"
+  column: life_exp
+  y_label: "Life expectancy at birth (years)"
