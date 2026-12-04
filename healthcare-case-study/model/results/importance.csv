@@ -1,0 +1,9 @@
+feature,label,mean_abs_shap,permutation_mae_increase,shap_rank,permutation_rank
+sanit_basic,Basic sanitation,1.925157,1.217964,1,1
+water_basic,Basic drinking water,1.634350,0.984313,2,2
+gdp_pc_ppp_log10,GDP per capita (log10),1.295488,0.684593,3,3
+che_pc_log10,Health spending per capita (log10),1.094278,0.646480,4,4
+dpt3,DPT3 immunization,0.814113,0.263945,5,5
+physicians,"Physicians per 1,000",0.794880,0.248941,6,6
+oop_share,Out-of-pocket share,0.438667,0.155795,7,7
+che_gdp,"Health spending, % of GDP",0.422041,0.100036,8,8
