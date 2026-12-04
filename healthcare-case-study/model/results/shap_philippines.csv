@@ -1,0 +1,9 @@
+feature,label,value,shap
+che_pc_log10,Health spending per capita (log10),2.748512,-0.259608
+che_gdp,"Health spending, % of GDP",5.101225,-0.249125
+oop_share,Out-of-pocket share,44.360062,-0.013462
+physicians,"Physicians per 1,000",,-0.541385
+dpt3,DPT3 immunization,89.000000,-0.091033
+water_basic,Basic drinking water,95.465506,0.768467
+sanit_basic,Basic sanitation,85.991294,1.078371
+gdp_pc_ppp_log10,GDP per capita (log10),3.995571,-0.913250
