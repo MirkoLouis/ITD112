@@ -1,6 +1,6 @@
 # Visualization of Healthcare System Indicators and Health Outcomes: The Philippines in Comparison with East Asia and Pacific Economies, 2000 to 2023
 
-ITD112 Final Project, also submitted as the ITD105 final requirement ([MirkoLouis/ITD105](https://github.com/MirkoLouis/ITD105)).
+**Group 2: Healthcare and Public Health Data.** ITD112 Final Project, also submitted as the ITD105 final requirement ([MirkoLouis/ITD105](https://github.com/MirkoLouis/ITD105)).
 
 > **Status:** the data, the four charts in R and Python, the predictive model and the dashboard are complete. The dashboard is live at **[https://itd112-healthcare-case-study.streamlit.app/](https://itd112-healthcare-case-study.streamlit.app/)**, and it also runs locally with the two commands below. The paper is in progress.
 

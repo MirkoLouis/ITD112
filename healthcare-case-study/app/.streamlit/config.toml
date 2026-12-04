@@ -9,3 +9,9 @@ primaryColor = "#257de0"            # plot spec focus colour (the Philippines)
 backgroundColor = "#ffffff"         # plot spec surface
 secondaryBackgroundColor = "#f5f7fa"  # sidebar and inputs; a neutral grey, not from the plot spec
 textColor = "#191919"               # plot spec text
+# Tighter page spacing (Streamlit 1.67+ theme options): the gap under the
+# header before the first line (default 6rem; Streamlit adds the header
+# height itself, so content never slides under the toolbar), and the space
+# after the last element (default 10rem)
+paddingTop = "1rem"
+paddingBottom = "2rem"
