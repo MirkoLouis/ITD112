@@ -28,6 +28,7 @@ st.dataframe(missing, width="stretch", column_config={column: bar for column in 
 complete = missing.index[(missing == 0).all(axis=1)]
 st.caption(f"{len(complete)} of {len(missing)} economies have every indicator in every year.")
 
-# The full log, rendered as written
+# The full log, rendered as written (its sections nested under this subheader)
 st.subheader("Cleaning log")
+st.write("Every step performed, in order, from the raw download to the four processed files.")
 st.markdown(cleaning_log())

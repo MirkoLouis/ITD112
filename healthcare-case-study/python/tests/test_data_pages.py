@@ -43,7 +43,14 @@ class TableTests(unittest.TestCase):
     def test_cleaning_log_without_title(self):
         text = dataset_tables.cleaning_log()
         self.assertFalse(text.startswith("# "))
-        self.assertIn("## Missing Values", text)
+        self.assertIn("#### Missing Values", text)
+
+    def test_cleaning_log_headings_nest_under_subheader(self):
+        # Every log heading is h4 or smaller, below the page's h3 "Cleaning log"
+        levels = [len(line) - len(line.lstrip("#")) for line in dataset_tables.cleaning_log().splitlines()
+                  if line.startswith("#")]
+        self.assertTrue(levels)
+        self.assertGreaterEqual(min(levels), 4)
 
     def test_snapshot_is_the_configured_one(self):
         # The pages describe the snapshot the cleaning scripts read, not the newest file

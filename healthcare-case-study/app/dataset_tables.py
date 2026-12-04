@@ -117,12 +117,16 @@ def missing_by_economy() -> pd.DataFrame:
 
 def cleaning_log() -> str:
     """docs/cleaning_log.md without its top-level heading (the page has
-    its own title)."""
+    its own title), with its section headings demoted two levels so they
+    nest under the page's "Cleaning log" subheader (an h3) instead of
+    showing as larger h2 headings that make the section look empty."""
     text = (DOCS_DIR / "cleaning_log.md").read_text(encoding="utf-8")
     lines = text.splitlines()
     # Drop a leading "# ..." title line and the blank line after it
     if lines and lines[0].startswith("# "):
         lines = lines[1:]
+    # "## Raw Download" -> "#### Raw Download"; other lines unchanged
+    lines = ["##" + line if line.startswith("#") else line for line in lines]
     return "\n".join(lines).strip()
 
 
