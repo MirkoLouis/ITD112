@@ -41,6 +41,11 @@ class ThemeTests(unittest.TestCase):
         self.assertEqual((theme["primaryColor"], theme["backgroundColor"], theme["textColor"]),
                          (colors["focus"], colors["surface"], colors["text"]))
 
+    def test_page_spacing_tightened(self):
+        # Streamlit's defaults are 6rem above the first line and 10rem after the last
+        theme = tomllib.loads((APP_DIR / ".streamlit" / "config.toml").read_text(encoding="utf-8"))["theme"]
+        self.assertEqual((theme["paddingTop"], theme["paddingBottom"]), ("1rem", "2rem"))
+
 
 class RoutingTests(unittest.TestCase):
     """The router opens on the overview, and every page runs through it."""
@@ -65,7 +70,9 @@ class RoutingTests(unittest.TestCase):
         questions = [block for block in app.markdown if block.value[:3] in {f"**{n}" for n in range(1, 10)}]
         self.assertEqual(len(questions), 5)  # the plan's 5 research questions
         self.assertFalse(any("stub" in warning.value.lower() for warning in app.warning))
-        self.assertTrue(any("CC BY 4.0" in caption.value for caption in app.caption))  # shared footer
+        footer = [caption.value for caption in app.caption if "CC BY 4.0" in caption.value]
+        self.assertEqual(len(footer), 1)  # shared footer
+        self.assertTrue(footer[0].startswith("Group 2, Healthcare and Public Health Data."))
 
 
 

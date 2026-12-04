@@ -19,5 +19,5 @@ st.navigation(pages).run()
 
 # Shared footer under every page
 st.divider()
-st.caption("Data: World Bank World Development Indicators (WDI), CC BY 4.0. ITD112 Data Visualization Techniques "
-           "and ITD105 group final project.")
+st.caption("Group 2, Healthcare and Public Health Data. ITD112 Data Visualization Techniques and ITD105 group final "
+           "project. Data: World Bank World Development Indicators (WDI), CC BY 4.0.")
