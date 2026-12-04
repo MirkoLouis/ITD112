@@ -2,7 +2,7 @@
 
 ITD112 Final Project, also submitted as the ITD105 final requirement ([MirkoLouis/ITD105](https://github.com/MirkoLouis/ITD105)).
 
-> **Status:** the raw WDI snapshot (`data/raw/wdi_2026-12-03.csv`) and the four cleaned files in `data/processed/` (`panel_all.csv`, `panel_eap.csv`, `xsec_eap.csv`, `cluster_matrix.csv`) contain real data. The charts, model and dashboard content are still to come.
+> **Status:** the data, the four charts in R and Python, the predictive model and the dashboard are complete. The dashboard is live at **[https://itd112-healthcare-case-study.streamlit.app/](https://itd112-healthcare-case-study.streamlit.app/)**, and it also runs locally with the two commands below. The paper is in progress.
 
 ## Data Source
 
@@ -28,7 +28,11 @@ healthcare-case-study/
 
 ## Quick Start
 
-**Prerequisites:** [Python](https://www.python.org/downloads/) 3.10 or newer, and [R](https://cran.r-project.org/) if you will run the R scripts. On Windows, tick "Add python.exe to PATH" when installing Python. R does not need to be on PATH.
+**Online:** open the deployed dashboard at [https://itd112-healthcare-case-study.streamlit.app/](https://itd112-healthcare-case-study.streamlit.app/). Nothing to install.
+
+**Locally:** the same dashboard, plus every R and Python script, runs on your own machine.
+
+**Prerequisites:** [Python](https://www.python.org/downloads/) 3.11 or newer (the app's packages need it), and [R](https://cran.r-project.org/) if you will run the R scripts. On Windows, tick "Add python.exe to PATH" when installing Python. R does not need to be on PATH.
 
 From this folder (`healthcare-case-study/`), on Windows, macOS or Linux:
 
@@ -83,15 +87,22 @@ You don't need to activate `.venv` to use these two commands. Activate it only t
 
 ## Deployment
 
-The dashboard is deployed on Streamlit Community Cloud from this repository. To deploy or redeploy:
+The dashboard is deployed on Streamlit Community Cloud:
 
-1. Sign in at [share.streamlit.io](https://share.streamlit.io) with the GitHub account that owns the repository.
-2. **Create app** → **Deploy a public app from GitHub**, then set:
-   - **Repository:** `MirkoLouis/ITD112`
-   - **Branch:** `main`
-   - **Main file path:** `healthcare-case-study/app/Home.py`
-   - **App URL:** any free name
-3. **Advanced settings** → **Python version:** 3.12 or newer. The app's requirements need at least 3.11 (pandas 3.1, Streamlit 1.67 and Pillow 13 all require it); it is tested on 3.14. No secrets are needed.
-4. **Deploy.** Community Cloud installs `healthcare-case-study/app/requirements.txt` (found next to the main file) and reads the theme from `app/.streamlit/config.toml`.
+**Live app: [https://itd112-healthcare-case-study.streamlit.app/](https://itd112-healthcare-case-study.streamlit.app/)**
 
-Every merge to `main` redeploys automatically. Before merging, `python -m unittest discover -s python/tests` must pass; it includes a check that the app imports only what `app/requirements.txt` installs.
+It runs from this repository with these settings:
+
+| Setting | Value |
+|---|---|
+| Repository | `MirkoLouis/ITD112` |
+| Branch | `main` |
+| Main file path | `healthcare-case-study/app/Home.py` |
+| Dependencies | `healthcare-case-study/app/requirements.txt` (next to the main file) |
+| Theme | `healthcare-case-study/app/.streamlit/config.toml` |
+
+**Updates.** Community Cloud watches the `main` branch, so every merged pull request appears in the live app within moments. A change to `app/requirements.txt` triggers a full reinstall, which takes a few minutes longer. The Python version was chosen when the app was deployed and can only be changed by deleting and redeploying the app with the same settings.
+
+**Before merging.** Run `python -m unittest discover -s python/tests` (with `.venv` active) and merge only if it passes; it includes a check that the app imports only what `app/requirements.txt` installs. GitHub does not enforce this: the repository has no CI workflow, and the `main` ruleset requires a pull request but no status checks.
+
+**Local and online run the same code.** `python run.py start` serves the dashboard at http://localhost:8501 from your working copy instead of `main`; package versions can differ slightly, because the Cloud installs the newest versions within the bounds in `app/requirements.txt`.
