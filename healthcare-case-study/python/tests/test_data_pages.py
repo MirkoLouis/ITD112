@@ -46,7 +46,7 @@ class TableTests(unittest.TestCase):
         self.assertIn("#### Missing Values", text)
 
     def test_cleaning_log_headings_nest_under_subheader(self):
-        # Every log heading is h4 or smaller, below the page's h3 "Cleaning log"
+        # Every log heading is h4 or smaller, below the page's h3 "Cleaning steps performed"
         levels = [len(line) - len(line.lstrip("#")) for line in dataset_tables.cleaning_log().splitlines()
                   if line.startswith("#")]
         self.assertTrue(levels)
@@ -111,7 +111,7 @@ class PageTests(unittest.TestCase):
         from streamlit.testing.v1 import AppTest
         expected = {"pages/1_Dataset.py": ["Dataset description", "Processed files", "East Asia and Pacific economies", "Data dictionary",
                                            "Indicator selection", "Downloads"],
-                    "pages/2_Preparation.py": ["Missing data by economy and indicator", "Cleaning log"]}
+                    "pages/2_Preparation.py": ["Missing data by economy and indicator", "Cleaning steps performed"]}
         # Each page through the router, as a sidebar click
         for page, subheaders in expected.items():
             with self.subTest(page):
