@@ -99,6 +99,20 @@ class PermutationLeakageTests(unittest.TestCase):
         self.assertEqual(sorted(set().union(*scored)), list(range(len(frame))))
 
 
+class SeededRngTests(unittest.TestCase):
+    """Plots get a fixed seed, and the global generator is restored after."""
+
+    def test_seed_and_restore(self):
+        np.random.seed(123)
+        expected_after = np.random.random()
+        np.random.seed(123)
+        with explain.seeded_global_rng(0):
+            inside = np.random.random()
+        self.assertEqual(np.random.random(), expected_after)  # state restored, not reseeded
+        with explain.seeded_global_rng(0):
+            self.assertEqual(np.random.random(), inside)  # same draws every time
+
+
 class ImportanceTests(unittest.TestCase):
     """Both importances are ranked, 1 = most important."""
 
