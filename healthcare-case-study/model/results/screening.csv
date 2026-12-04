@@ -1,0 +1,9 @@
+feature,spearman_with_target,most_correlated_feature,spearman_with_it,vif
+che_pc_log10,0.872307,gdp_pc_ppp_log10,0.941720,37.810766
+che_gdp,0.376062,che_pc_log10,0.525326,4.667268
+oop_share,-0.342024,che_pc_log10,-0.452978,1.530174
+physicians,0.722485,che_pc_log10,0.792872,2.717663
+dpt3,0.560015,sanit_basic,0.578623,1.710245
+water_basic,0.856398,che_pc_log10,0.883132,5.295896
+sanit_basic,0.880703,water_basic,0.880469,5.626753
+gdp_pc_ppp_log10,0.858813,che_pc_log10,0.941720,30.114650
