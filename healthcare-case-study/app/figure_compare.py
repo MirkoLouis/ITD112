@@ -70,3 +70,22 @@ def show_interpretation(name: str) -> None:
         st.info(f"Interpretation not written yet. Expected at `{path.relative_to(PROJECT_DIR)}`.")
         return
     st.markdown(path.read_text(encoding="utf-8"))
+
+
+def stop_if_missing(paths: list[Path]) -> None:
+    """Show which required project files are missing and stop the page,
+    instead of failing with a traceback."""
+    missing = [path for path in paths if not path.is_file()]
+    # Nothing missing: let the page continue
+    if not missing:
+        return
+    names = ", ".join(f"`{path.relative_to(PROJECT_DIR)}`" for path in missing)
+    st.error(f"Missing project files: {names}. Regenerate them with the scripts in the README.")
+    st.stop()
+
+
+@st.cache_data
+def file_bytes(path: str) -> bytes:
+    """A file's bytes, read once per file and reused across reruns (for
+    download buttons)."""
+    return Path(path).read_bytes()
