@@ -1,4 +1,7 @@
-streamlit>=1.50
-pandas
-pillow
-pyyaml
+# Installed by Streamlit Community Cloud (and python run.py setup). Upper
+# bounds stop an untested major release from breaking the deployed app;
+# python/tests/test_app_imports.py checks the app imports nothing else.
+streamlit>=1.67,<2
+pandas>=3.1,<4
+pillow>=10,<14
+pyyaml>=6,<7
