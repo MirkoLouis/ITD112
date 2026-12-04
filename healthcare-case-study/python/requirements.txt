@@ -1,9 +1,18 @@
-pandas
-numpy
-wbgapi
-matplotlib
-seaborn
-scipy
-scikit-learn
-shap
-pyyaml
+# Analysis environment, pinned to the versions the committed outputs were
+# produced and tested with (T24): a fresh `python run.py setup` then
+# regenerates every processed file, chart and model output byte for byte.
+# The dashboard packages are pinned here for the local environment too;
+# app/requirements.txt keeps version ranges for Streamlit Community Cloud.
+# After an upgrade: rerun the pipeline, commit the outputs, and update the
+# software table in app/content/11_references.md (a test checks it).
+pandas==3.1.1
+numpy==2.5.5
+wbgapi==1.0.14
+matplotlib==3.11.2
+seaborn==0.13.2
+scipy==1.18.1
+scikit-learn==1.9.1
+shap==0.54.1
+pyyaml==6.0.4
+streamlit==1.67.0
+pillow==13.0.0
