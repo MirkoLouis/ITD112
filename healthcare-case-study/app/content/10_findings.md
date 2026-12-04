@@ -1,0 +1,20 @@
+### Findings by research question
+
+**1. How does health expenditure per capita relate to life expectancy and under-5 mortality across the region?**
+Strongly and positively for life expectancy, which rises by 10.3 years for each tenfold increase in spending per person (r = 0.95), and negatively for under-5 mortality (Spearman −0.91). The Philippines spends $560 per person and has a life expectancy of 69.8 years, 2.3 years below the trend line. This matches panel studies that link health spending with longer lives in Asia (Polcyn et al., 2023) and in OECD countries (Anwar et al., 2023).
+
+**2. How have the Philippines' key health outcomes and its out-of-pocket spending share changed since 2000 compared with the regional median?**
+The Philippines is falling behind. Between 2000 and 2023 its life expectancy gap to the median of the other economies widened from 4.0 to 5.7 years, and its under-5 mortality, level with the median in 2000, was 27.0 per 1,000 in 2023 against 13.6. Its out-of-pocket share peaked at 58.9% in 2011 and fell to 50.1% by 2017, before the 2019 UHC Act, while the median of the other economies fell from 40.7% to 31.4% between 2000 and 2023. The fall after 2011 matches survey evidence that household out-of-pocket health spending fell between 2015 and 2018 as insurance coverage grew (Haw, 2023).
+
+**3. Which health system inputs and outcomes are most strongly correlated?**
+Income, health spending, basic services, physicians and every mortality outcome move together: 46 of the 78 pairs of indicators have a correlation of 0.7 or more in either direction. The out-of-pocket share is the exception, weakly related to every other indicator (|ρ| ≤ 0.46).
+
+**4. Which countries share similar health profiles, and which group does the Philippines belong to?**
+The economies are cut into four groups by Ward clustering. The Philippines belongs to Group 3 with Cambodia, Indonesia, Lao PDR, Myanmar, Timor-Leste and Viet Nam, a group with above-average mortality, below-average spending and physicians and a higher out-of-pocket share. Within it, the Philippines' TB incidence and NCD mortality are more than one standard deviation above the group's mean. Cluster analyses have grouped countries in a similar way by child health outcomes (Purssell et al., 2025) and by Sustainable Development Goal indicators in Asia (Mathrani et al., 2023).
+
+**5. How well do health system indicators predict life expectancy, and which indicators drive the prediction for the Philippines?**
+Well: the random forest predicts life expectancy for economies it never saw within 2.59 years on average, against 7.06 years for the average-only baseline, in line with earlier tree-based models of life expectancy (Lipesa et al., 2023; Zhang et al., 2025). The top 4 features by mean absolute SHAP value, the ones the model relies on most, are basic sanitation, basic drinking water, GDP per capita and health spending per capita; SHAP has explained such models before (Arun et al., 2026), and Tree SHAP explains each individual prediction (Bifarin, 2023). For the Philippines in 2023 (predicted 70.64, actual 69.83, in-sample), of the 5 largest contributions by absolute value, basic sanitation and basic drinking water raise the prediction, while GDP per capita, the missing physicians figure and health spending per capita lower it.
+
+### Conclusion
+
+Across East Asia and the Pacific, longer lives go with higher income, more health spending per person and higher basic water and sanitation coverage. The Philippines is in the third of the four groups. In its latest year it spends $560 per person against a median of $1,088 for the other economies, pays 44.4% of health spending out of pocket against 31.4%, and has basic sanitation for 86.0% of people against 94.5%, while basic drinking water is near the median (95.5% against 97.0%). Between 2000 and 2023 it fell further behind the regional median on life expectancy and child mortality. These are associations across economies, not causal effects: income may shape spending and outcomes together, and the study's data cannot separate the two.
