@@ -1,10 +1,9 @@
-"""References: data sources and literature."""
+"""References: the cited studies and data set in APA 7th edition, and the
+software used, from app/content/11_references.md."""
 
 import streamlit as st
 
+from figure_compare import show_interpretation
+
 st.title("References")
-st.markdown(
-    "- World Bank. *World Development Indicators*. "
-    "https://databank.worldbank.org/source/world-development-indicators "
-    "(CC BY 4.0)"
-)
+show_interpretation("11_references")
