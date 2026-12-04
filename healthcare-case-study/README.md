@@ -18,13 +18,23 @@
 
 ## Screenshots
 
-The overview, one chart page (R left, Python right), and the model's explanation of the Philippines' prediction. All 20 page screenshots are in [`docs/screenshots/`](docs/screenshots/).
+Four pages of the dashboard. All 20 page screenshots are in [`docs/screenshots/`](docs/screenshots/).
 
-| Overview | Scatterplot, R and Python |
-|---|---|
-| ![Overview page](docs/screenshots/00_overview.png) | ![Scatterplot page](docs/screenshots/04_scatterplot_a.png) |
-| **Cluster map, R and Python** | **Predictive model: the Philippines explained** |
-| ![Cluster map page](docs/screenshots/07_clustermap_a.png) | ![Predictive model page](docs/screenshots/09_model_c.png) |
+### Overview
+
+![Overview page](docs/screenshots/00_overview.png)
+
+### Scatterplot (R)
+
+![Scatterplot page, R version](docs/screenshots/04_scatterplot_a.png)
+
+### Cluster map (R)
+
+![Cluster map page, R version](docs/screenshots/07_clustermap_a.png)
+
+### Predictive model: the Philippines explained
+
+![Predictive model page, the Philippines' prediction](docs/screenshots/09_model_c.png)
 
 ## Data Source
 
