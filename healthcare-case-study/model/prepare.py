@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 from sklearn.dummy import DummyRegressor
 
-from common import RESULTS_DIR, evaluate, group_fold_ids, load_model_config, load_model_frame, summarize
+from common import evaluate, group_fold_ids, load_model_config, load_model_frame, summarize, write_table
 
 
 def data_summary(frame: pd.DataFrame, config: dict) -> pd.DataFrame:
@@ -74,13 +74,6 @@ def screening(frame: pd.DataFrame, config: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def write(frame: pd.DataFrame, name: str) -> None:
-    """Write a results table with 6-decimal numbers and LF line endings."""
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    frame.to_csv(RESULTS_DIR / name, index=False, float_format="%.6f", lineterminator="\n")
-    print(f"Wrote model/results/{name}: {len(frame)} rows")
-
-
 def main() -> int:
     """Build the model frame and write the T12 tables."""
     # Model rows and settings
@@ -92,11 +85,11 @@ def main() -> int:
              .groupby(config["group_column"], as_index=False)["fold"].first())
     baseline = evaluate(lambda: DummyRegressor(strategy="mean"), frame, config)
 
-    write(data_summary(frame, config), "model_data_summary.csv")
-    write(screening(frame, config), "screening.csv")
-    write(folds, "cv_folds.csv")
-    write(baseline, "baseline_scores.csv")
-    write(summarize(baseline, config["metrics"]), "baseline_summary.csv")
+    write_table(data_summary(frame, config), "model_data_summary.csv")
+    write_table(screening(frame, config), "screening.csv")
+    write_table(folds, "cv_folds.csv")
+    write_table(baseline, "baseline_scores.csv")
+    write_table(summarize(baseline, config["metrics"]), "baseline_summary.csv")
     return 0
 
 

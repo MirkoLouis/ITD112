@@ -93,19 +93,25 @@ def score(actual, predicted, metrics: list[str]) -> dict:
     return {name: METRICS[name](actual, predicted) for name in metrics}
 
 
-def evaluate_with_predictions(make_model, frame: pd.DataFrame, config: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+def evaluate_with_predictions(make_model, frame: pd.DataFrame, config: dict,
+                              pass_groups: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Fit a fresh model from make_model() on each split's training rows
-    and score it on the test rows. Returns one score row per split, and
-    every test row's prediction (split, economy, year, actual, predicted)
-    for residual plots."""
+    and score it on the test rows. Returns one score row per split (with
+    the tuned parameters when the model is a search), and every test
+    row's prediction (split, economy, year, actual, predicted) for
+    residual plots. pass_groups gives fit() the training rows' economies,
+    which a grouped inner search (GridSearchCV + GroupKFold) needs."""
     features, target, group = config["features"], config["target"], config["group_column"]
     rows, predictions = [], []
     # A new model per split, so nothing learned on one split leaks into another
     for name, train, test in splits(frame, config):
-        model = make_model().fit(frame.loc[train, features], frame.loc[train, target])
+        fit_arguments = {"groups": frame.loc[train, group].to_numpy()} if pass_groups else {}
+        model = make_model().fit(frame.loc[train, features], frame.loc[train, target], **fit_arguments)
         predicted = model.predict(frame.loc[test, features])
+        # A search reports the parameters it chose on this split's training rows
+        params = {"params": str(model.best_params_)} if hasattr(model, "best_params_") else {}
         rows.append({"split": name, "n_train": len(train), "n_test": len(test),
-                     **score(frame.loc[test, target], predicted, config["metrics"])})
+                     **score(frame.loc[test, target], predicted, config["metrics"]), **params})
         predictions.append(pd.DataFrame({"split": name, group: frame.loc[test, group].to_numpy(),
                                          "year": frame.loc[test, "year"].to_numpy(),
                                          "actual": frame.loc[test, target].to_numpy(), "predicted": predicted}))
@@ -127,3 +133,16 @@ def summarize(results: pd.DataFrame, metrics: list[str]) -> pd.DataFrame:
     summary.append({"scheme": "time_holdout", **{f"{m}_mean": holdout[m] for m in metrics},
                     **{f"{m}_sd": np.nan for m in metrics}})
     return pd.DataFrame(summary)
+
+
+def write_table(frame: pd.DataFrame, name: str) -> None:
+    """Write a results table to model/results/ with 6-decimal numbers and
+    LF line endings, and report its size."""
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(RESULTS_DIR / name, index=False, float_format="%.6f", lineterminator="\n")
+    print(f"Wrote model/results/{name}: {len(frame)} rows")
+
+
+def model_first(frame: pd.DataFrame) -> pd.DataFrame:
+    """The frame with its "model" column moved to the front."""
+    return frame[["model", *[column for column in frame.columns if column != "model"]]]

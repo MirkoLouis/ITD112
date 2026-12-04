@@ -27,3 +27,23 @@ validation:
   holdout_start_year: 2018 # secondary time holdout: train up to 2017, test 2018 onward
 
 metrics: [mae, rmse, r2]
+
+# T13 models (owner decision: grouped inner tuning). Each grid is searched
+# by GridSearchCV with an inner GroupKFold on the outer training rows only
+# (nested cross-validation), scored by MAE; the outer splits above give
+# the reported scores. Parameter names are the pipeline step names.
+# A grid whose best value sits on its edge is widened (first run: Ridge
+# alpha 100 and RF max_features 0.33 were both edge values). RF still picks
+# 0.15, but with 8 features that is 1 feature per split, the smallest possible.
+tuning:
+  inner_group_folds: 3
+  random_state: 0
+models:
+  ridge:          # median imputation + missing indicators, scaling, Ridge
+    ridge__alpha: [1.0, 10.0, 100.0, 1000.0, 10000.0]
+  random_forest:  # takes NaN natively (scikit-learn >= 1.4)
+    random_forest__max_features: [0.15, 0.33, 0.66]
+    random_forest__min_samples_leaf: [1, 5]
+  hist_gradient_boosting:  # takes NaN natively
+    hist_gradient_boosting__learning_rate: [0.05, 0.1]
+    hist_gradient_boosting__max_leaf_nodes: [15, 31]
