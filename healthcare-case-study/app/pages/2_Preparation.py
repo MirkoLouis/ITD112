@@ -11,8 +11,8 @@ st.title("Preparation")
 stop_if_missing(required_files(project_config()))
 st.write(
     "The R script `R/02_clean.R` and the Python script `python/clean.py` apply the same rules to the raw "
-    "snapshot and write byte-identical files. The log below is `docs/cleaning_log.md`, which records only steps "
-    "that were actually performed."
+    "snapshot and write byte-identical files. The cleaning steps below are the project's written record of what "
+    "was actually done, kept in `docs/cleaning_log.md`."
 )
 
 # Missing data: which economies lack which indicators, and for how long
@@ -28,6 +28,8 @@ st.dataframe(missing, width="stretch", column_config={column: bar for column in 
 complete = missing.index[(missing == 0).all(axis=1)]
 st.caption(f"{len(complete)} of {len(missing)} economies have every indicator in every year.")
 
-# The full log, rendered as written
-st.subheader("Cleaning log")
+# The full log, rendered as written (its sections nested under this subheader)
+st.subheader("Cleaning steps performed")
+st.write("The written record of every cleaning step, in order, from the raw download to the four processed "
+         "files (`docs/cleaning_log.md`).")
 st.markdown(cleaning_log())

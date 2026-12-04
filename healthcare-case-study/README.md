@@ -1,8 +1,30 @@
 # Visualization of Healthcare System Indicators and Health Outcomes: The Philippines in Comparison with East Asia and Pacific Economies, 2000 to 2023
 
+[![Live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://itd112-healthcare-case-study.streamlit.app/)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![R](https://img.shields.io/badge/R-4.5-276DC3?logo=r&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.67%2B-FF4B4B?logo=streamlit&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-3.1-150458?logo=pandas&logoColor=white)
+![seaborn](https://img.shields.io/badge/seaborn-0.13-4C72B0)
+![ggplot2](https://img.shields.io/badge/ggplot2-4.0-276DC3)
+![pheatmap](https://img.shields.io/badge/pheatmap-1.0-276DC3)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
+![SHAP](https://img.shields.io/badge/SHAP-0.54-1E88E5)
+![Data](https://img.shields.io/badge/data-World%20Bank%20WDI%20%28CC%20BY%204.0%29-009FDA)
+
 **Group 2: Healthcare and Public Health Data.** ITD112 Final Project, also submitted as the ITD105 final requirement ([MirkoLouis/ITD105](https://github.com/MirkoLouis/ITD105)).
 
 > **Status:** the data, the four charts in R and Python, the predictive model and the dashboard are complete. The dashboard is live at **[https://itd112-healthcare-case-study.streamlit.app/](https://itd112-healthcare-case-study.streamlit.app/)**, and it also runs locally with the two commands below. The paper is in progress.
+
+## Screenshots
+
+The overview, one chart page (R left, Python right), and the model's explanation of the Philippines' prediction. All 20 page screenshots are in [`docs/screenshots/`](docs/screenshots/).
+
+| Overview | Scatterplot, R and Python |
+|---|---|
+| ![Overview page](docs/screenshots/00_overview.png) | ![Scatterplot page](docs/screenshots/04_scatterplot_a.png) |
+| **Cluster map, R and Python** | **Predictive model: the Philippines explained** |
+| ![Cluster map page](docs/screenshots/07_clustermap_a.png) | ![Predictive model page](docs/screenshots/09_model_c.png) |
 
 ## Data Source
 
