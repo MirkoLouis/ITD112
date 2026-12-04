@@ -1,0 +1,14 @@
+item,value
+rows,5157
+economies,216
+first_year,2000
+last_year,2023
+complete_rows,2707
+missing_pct_che_pc_log10,11.983711
+missing_pct_che_gdp,11.964320
+missing_pct_oop_share,11.964320
+missing_pct_physicians,44.580182
+missing_pct_dpt3,10.548769
+missing_pct_water_basic,2.908668
+missing_pct_sanit_basic,3.567966
+missing_pct_gdp_pc_ppp_log10,8.454528

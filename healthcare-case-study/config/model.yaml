@@ -1,0 +1,29 @@
+# ITD105 predictive model settings (T12 data preparation and validation,
+# T13 models). Read by model/common.py; nothing is copied by hand.
+
+data: panel_all            # data/processed/panel_all.csv: 217 economies, 2000-2023 (216 after filtering)
+target: life_exp           # life expectancy at birth (years)
+group_column: iso3         # cross-validation groups: one economy never sits in train and test
+
+# The plan's 8 features. Under-5 and maternal mortality are left out as
+# close proxies of the target; spending and GDP per capita in log10.
+features:
+  - che_pc_log10
+  - che_gdp
+  - oop_share
+  - physicians
+  - dpt3
+  - water_basic
+  - sanit_basic
+  - gdp_pc_ppp_log10
+
+# Missing features (owner decision): keep every row with at least one
+# feature; Ridge imputes inside each training fold, the tree models take
+# NaN natively.
+min_features_present: 1
+
+validation:
+  group_folds: 5           # GroupKFold by economy
+  holdout_start_year: 2018 # secondary time holdout: train up to 2017, test 2018 onward
+
+metrics: [mae, rmse, r2]
