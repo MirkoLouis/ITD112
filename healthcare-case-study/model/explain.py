@@ -16,6 +16,8 @@ again on all rows with the same grouped grid search, then explained:
                                    that fold's tuned model), with ranks
     model/results/shap_philippines.csv  the Philippines' latest row: value
                                    and SHAP contribution of each feature
+    model/results/shap_philippines_summary.csv  that row's year, actual
+                                   value, average prediction and prediction
 
 SHAP values are exact (TreeExplainer); rows are split across processes
 because each row is independent.
@@ -26,6 +28,7 @@ Run from healthcare-case-study/:
 
 import os
 import sys
+from contextlib import contextmanager
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -43,6 +46,7 @@ sys.path.insert(0, str(PROJECT_DIR / "python" / "viz"))
 from plot_spec import add_caption, apply_theme, load_spec, sequential_cmap  # noqa: E402
 
 TREE_MODELS = {"random_forest", "hist_gradient_boosting"}
+PLOT_SEED = 0  # fixed point order and jitter in the SHAP plots
 MISSING_GREY = "#777777"  # the colour shap.plots.beeswarm uses for NaN values
 
 
@@ -139,10 +143,25 @@ def save(fig, file_name: str, spec: dict, caption: str, left: float = 0.36) -> N
     print(f"Wrote figures/model/{file_name}")
 
 
+@contextmanager
+def seeded_global_rng(seed: int):
+    """Seed numpy's global generator for the duration of a SHAP plot, then
+    restore its previous state. shap.plots.beeswarm and .scatter (0.54)
+    shuffle and jitter points with it and take no generator argument."""
+    state = np.random.get_state()
+    np.random.seed(seed)
+    try:
+        yield
+    finally:
+        np.random.set_state(state)
+
+
 def beeswarm(explanation: shap.Explanation, title: str, spec: dict) -> None:
     """Every row's SHAP value per feature, coloured by the feature value."""
-    shap.plots.beeswarm(explanation, max_display=len(explanation.feature_names), color=sequential_cmap(spec),
-                        show=False, plot_size=None)
+    # Same point order and jitter on every run
+    with seeded_global_rng(PLOT_SEED):
+        shap.plots.beeswarm(explanation, max_display=len(explanation.feature_names), color=sequential_cmap(spec),
+                            show=False, plot_size=None)
     fig = plt.gcf()
     fig.suptitle(title, x=0.01, ha="left")  # figure title, clear of the colour bar
     fig.axes[0].set_xlabel("SHAP value: change in predicted life expectancy (years)")
@@ -161,7 +180,9 @@ def dependence(explanation: shap.Explanation, feature: str, title: str, spec: di
     column = explanation[:, feature]
     missing = np.isnan(column.data.astype(float))
     missing_shap = column.values[missing].mean() if missing.any() else np.nan
-    shap.plots.scatter(explanation[:, feature], color=explanation, cmap=sequential_cmap(spec), show=False)
+    # Same drawing order on every run
+    with seeded_global_rng(PLOT_SEED):
+        shap.plots.scatter(explanation[:, feature], color=explanation, cmap=sequential_cmap(spec), show=False)
     fig = plt.gcf()
     fig.suptitle(title, x=0.01, ha="left")  # figure title, clear of the colour bar
     fig.axes[0].set_ylabel("SHAP value (years)")
@@ -227,6 +248,11 @@ def main() -> int:
     write_table(pd.DataFrame({"feature": config["features"], "label": labels,
                               "value": frame.loc[philippines, config["features"]].to_numpy(dtype=float),
                               "shap": explanation.values[philippines]}), "shap_philippines.csv")
+    # The same row's year, actual value, the model's average and its prediction
+    write_table(pd.DataFrame([{"iso3": "PHL", "year": year, "actual": frame.loc[philippines, config["target"]],
+                               "base_value": explanation.base_values[philippines],
+                               "prediction": explanation.base_values[philippines]
+                               + explanation.values[philippines].sum()}]), "shap_philippines_summary.csv")
 
     # The three SHAP figures
     beeswarm(explanation, "SHAP Summary: Feature Contributions to Predicted Life Expectancy", spec)
