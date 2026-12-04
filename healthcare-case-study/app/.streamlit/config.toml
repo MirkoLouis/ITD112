@@ -1,0 +1,11 @@
+# Dashboard theme, matching config/plot_spec.yaml (a test checks the
+# primary, background and text colours). Script-level config file:
+# Streamlit reads it from the entrypoint's folder both locally
+# (python run.py start) and on Community Cloud.
+
+[theme]
+base = "light"
+primaryColor = "#257de0"            # plot spec focus colour (the Philippines)
+backgroundColor = "#ffffff"         # plot spec surface
+secondaryBackgroundColor = "#f5f7fa"  # sidebar and inputs; a neutral grey, not from the plot spec
+textColor = "#191919"               # plot spec text
