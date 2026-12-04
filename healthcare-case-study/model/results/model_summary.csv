@@ -1,0 +1,9 @@
+model,scheme,mae_mean,rmse_mean,r2_mean,mae_sd,rmse_sd,r2_sd
+baseline,group_kfold,7.055583,8.790866,-0.024802,0.257047,0.533179,0.024418
+baseline,time_holdout,6.718395,8.082473,-0.114175,,,
+ridge,group_kfold,2.947826,4.067135,0.780997,0.219110,0.475306,0.028759
+ridge,time_holdout,2.897138,3.769482,0.757658,,,
+random_forest,group_kfold,2.592784,3.676542,0.821191,0.228960,0.438565,0.022153
+random_forest,time_holdout,2.035593,2.880693,0.858467,,,
+hist_gradient_boosting,group_kfold,2.812743,3.930548,0.794126,0.124092,0.124521,0.017846
+hist_gradient_boosting,time_holdout,2.255063,3.124144,0.833533,,,

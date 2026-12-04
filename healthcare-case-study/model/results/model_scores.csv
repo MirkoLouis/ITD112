@@ -1,0 +1,25 @@
+model,split,n_train,n_test,mae,rmse,r2,params
+baseline,group_fold_1,4125,1032,7.325658,9.327670,-0.007027,
+baseline,group_fold_2,4125,1032,7.242836,9.329156,-0.060778,
+baseline,group_fold_3,4126,1031,7.138767,8.406247,-0.038053,
+baseline,group_fold_4,4132,1025,6.825904,8.151612,-0.016301,
+baseline,group_fold_5,4120,1037,6.744750,8.739646,-0.001849,
+baseline,time_holdout,3861,1296,6.718395,8.082473,-0.114175,
+ridge,group_fold_1,4125,1032,3.199529,4.402555,0.775661,{'ridge__alpha': 1000.0}
+ridge,group_fold_2,4125,1032,3.118529,4.653464,0.736068,{'ridge__alpha': 100.0}
+ridge,group_fold_3,4126,1031,2.708757,3.659327,0.803294,{'ridge__alpha': 1000.0}
+ridge,group_fold_4,4132,1025,2.743057,3.537219,0.808636,{'ridge__alpha': 1000.0}
+ridge,group_fold_5,4120,1037,2.969257,4.083112,0.781326,{'ridge__alpha': 100.0}
+ridge,time_holdout,3861,1296,2.897138,3.769482,0.757658,{'ridge__alpha': 100.0}
+random_forest,group_fold_1,4125,1032,2.889329,4.211744,0.794686,"{'random_forest__max_features': 0.15, 'random_forest__min_samples_leaf': 1}"
+random_forest,group_fold_2,4125,1032,2.788848,4.000113,0.804978,"{'random_forest__max_features': 0.15, 'random_forest__min_samples_leaf': 1}"
+random_forest,group_fold_3,4126,1031,2.398434,3.195527,0.849997,"{'random_forest__max_features': 0.15, 'random_forest__min_samples_leaf': 1}"
+random_forest,group_fold_4,4132,1025,2.466673,3.293381,0.834110,"{'random_forest__max_features': 0.15, 'random_forest__min_samples_leaf': 1}"
+random_forest,group_fold_5,4120,1037,2.420635,3.681944,0.822185,"{'random_forest__max_features': 0.15, 'random_forest__min_samples_leaf': 5}"
+random_forest,time_holdout,3861,1296,2.035593,2.880693,0.858467,"{'random_forest__max_features': 0.15, 'random_forest__min_samples_leaf': 1}"
+hist_gradient_boosting,group_fold_1,4125,1032,2.914595,4.137925,0.801820,"{'hist_gradient_boosting__learning_rate': 0.05, 'hist_gradient_boosting__max_leaf_nodes': 15}"
+hist_gradient_boosting,group_fold_2,4125,1032,2.847388,3.949045,0.809925,"{'hist_gradient_boosting__learning_rate': 0.05, 'hist_gradient_boosting__max_leaf_nodes': 15}"
+hist_gradient_boosting,group_fold_3,4126,1031,2.847849,3.855302,0.781661,"{'hist_gradient_boosting__learning_rate': 0.1, 'hist_gradient_boosting__max_leaf_nodes': 15}"
+hist_gradient_boosting,group_fold_4,4132,1025,2.857452,3.884116,0.769262,"{'hist_gradient_boosting__learning_rate': 0.05, 'hist_gradient_boosting__max_leaf_nodes': 31}"
+hist_gradient_boosting,group_fold_5,4120,1037,2.596432,3.826352,0.807963,"{'hist_gradient_boosting__learning_rate': 0.05, 'hist_gradient_boosting__max_leaf_nodes': 15}"
+hist_gradient_boosting,time_holdout,3861,1296,2.255063,3.124144,0.833533,"{'hist_gradient_boosting__learning_rate': 0.05, 'hist_gradient_boosting__max_leaf_nodes': 15}"
