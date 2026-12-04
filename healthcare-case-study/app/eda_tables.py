@@ -88,3 +88,14 @@ def focus_extremes(philippines: pd.DataFrame, descriptive: pd.DataFrame, places:
         lines.append(f"{row.description}: the Philippines has {article}{position} value of {total} economies "
                      f"({row.value:,.2f} in {int(row.year)}; median of the others {row.others_median:,.2f}).")
     return lines
+
+
+def study_scope() -> dict:
+    """Headline numbers for the overview, computed from the processed
+    files and the data dictionary so they can't drift from the data."""
+    processed = PROJECT_DIR / "data" / "processed"
+    panel = pd.read_csv(processed / "panel_eap.csv")
+    return {"economies": panel["iso3"].nunique(),
+            "cluster_economies": len(pd.read_csv(processed / "cluster_matrix.csv")),
+            "first_year": int(panel["year"].min()), "last_year": int(panel["year"].max()),
+            "indicators": len(pd.read_csv(DOCS_DIR / "data_dictionary.csv"))}

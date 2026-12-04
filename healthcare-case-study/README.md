@@ -21,7 +21,7 @@ healthcare-case-study/
 ├── model/                  predictive model (scikit-learn, SHAP)
 ├── figures/r, figures/py   NN_name.png per chart (01_scatter, 02_line, 03_heatmap, 04_clustermap)
 ├── figures/model           model and SHAP figures
-├── app/                    Streamlit app (Home.py + pages/)
+├── app/                    Streamlit app: Home.py router, navigation.py (page list), pages/, content/
 ├── paper/                  final paper
 └── docs/                   data dictionary, cleaning and contribution logs
 ```
