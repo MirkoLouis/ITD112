@@ -64,15 +64,34 @@ You don't need to activate `.venv` to use these two commands. Activate it only t
 
    Both scripts read the snapshot named by `raw_snapshot` in `config/indicators.yaml` and write the same four files to `data/processed/`. `check_clean_match.py` runs both into temporary folders and exits with an error unless R, Python and the committed files are byte-identical. `docs/cleaning_log.md` lists every step.
 3. **Charts:** R scripts in `R/` draw `figures/r/`, and Python scripts in `python/` draw the same charts into `figures/py/`, both from the processed files and `config/plot_spec.yaml`.
-4. **Model** in `model/`: train, evaluate and explain, writing to `figures/model/`.
+4. **Model** (ITD105) in `model/`, settings in `config/model.yaml`:
+
+   ```
+   python model/prepare.py    # model data, splits, mean baseline
+   python model/train.py      # nested cross-validation of 3 models   (about 1 minute)
+   python model/explain.py    # SHAP and permutation importance       (about 5 minutes)
+   ```
+
+   Results go to `model/results/` and figures to `figures/model/`. Timings are from a 12-core machine. Seeds are fixed, so rerunning with the same library versions reproduces the committed files exactly (checked with SHA-256 for `train.py` and `explain.py`); other versions may differ slightly.
 5. **Streamlit**:
 
    ```
    python run.py start
    ```
 
-   Pages 4 to 7 show `figures/r/NN_name.png` and `figures/py/NN_name.png` side by side, with a placeholder for any figure not generated yet.
+   The dashboard reads only committed files (figures, processed data, `docs/`, `model/results/`, `app/content/`), so it never reruns R, cleaning or the model.
 
 ## Deployment
 
-Streamlit Community Cloud, main file path `healthcare-case-study/app/Home.py` (dependencies from `app/requirements.txt`).
+The dashboard is deployed on Streamlit Community Cloud from this repository. To deploy or redeploy:
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with the GitHub account that owns the repository.
+2. **Create app** → **Deploy a public app from GitHub**, then set:
+   - **Repository:** `MirkoLouis/ITD112`
+   - **Branch:** `main`
+   - **Main file path:** `healthcare-case-study/app/Home.py`
+   - **App URL:** any free name
+3. **Advanced settings** → **Python version:** 3.12 or newer. The app's requirements need at least 3.11 (pandas 3.1, Streamlit 1.67 and Pillow 13 all require it); it is tested on 3.14. No secrets are needed.
+4. **Deploy.** Community Cloud installs `healthcare-case-study/app/requirements.txt` (found next to the main file) and reads the theme from `app/.streamlit/config.toml`.
+
+Every merge to `main` redeploys automatically. Before merging, `python -m unittest discover -s python/tests` must pass; it includes a check that the app imports only what `app/requirements.txt` installs.
