@@ -2,8 +2,8 @@
 
 One row per piece of work, oldest first. Repository work links its pull
 request; work done in the project plan document (concept paper, slide
-outlines, paper) or in person (presentations) has no pull request. This
-log is the source of Appendix E of the paper.
+outlines, paper) or in presentations (live or recorded) has no pull
+request. This log is the source of Appendix E of the paper.
 
 | Date | Task ID | Member(s) | What was done | PR link |
 |---|---|---|---|---|
@@ -46,6 +46,7 @@ log is the source of Appendix E of the paper.
 | By 2026-12-17 | T25 | Darsan | Presented the Cluster Map and R versus Python comparison in the recorded final presentation | — |
 | By 2026-12-17 | T25 | Mark | Presented the Predictive Model in the recorded final presentation | — |
 | By 2026-12-17 | T25 | Jethro | Presented the Findings and References in the recorded final presentation | — |
+| 2026-12-17 | T23 | Mark | Final paper exported to PDF and added to `paper/` | — |
 | Throughout | Review | Darsan, Yisha, Kate, Rayan, Jethro, Aguam | Reviewed, tested and proofread the project outputs | — |
 
 A generative AI assistant (Claude, by Anthropic) was used under the
