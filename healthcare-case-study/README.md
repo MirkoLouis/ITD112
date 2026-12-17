@@ -14,7 +14,7 @@
 
 **Group 2: Healthcare and Public Health Data.** ITD112 Final Project, also submitted as the ITD105 final requirement ([MirkoLouis/ITD105](https://github.com/MirkoLouis/ITD105)).
 
-> **Status:** the data, the four charts in R and Python, the predictive model and the dashboard are complete. The dashboard is live at **[https://itd112-healthcare-case-study.streamlit.app/](https://itd112-healthcare-case-study.streamlit.app/)**, and it also runs locally with the two commands below. The paper is in progress.
+> **Status:** the data, the four charts in R and Python, the predictive model, the dashboard and the paper are complete. The dashboard is live at **[https://itd112-healthcare-case-study.streamlit.app/](https://itd112-healthcare-case-study.streamlit.app/)**, and it also runs locally with the two commands below. The paper is in [`paper/`](paper/ITD112_IT4D_CaseStudy_Group02_HealthcareIndicatorsAndOutcomes.pdf) (PDF, 41 pages).
 
 ## Screenshots
 
@@ -54,7 +54,7 @@ healthcare-case-study/
 ├── figures/r, figures/py   NN_name.png per chart (01_scatter, 02_line, 03_heatmap, 04_clustermap)
 ├── figures/model           model and SHAP figures
 ├── app/                    Streamlit app: Home.py router, navigation.py (page list), pages/, content/
-├── paper/                  final paper
+├── paper/                  final case study paper (PDF)
 └── docs/                   data dictionary, cleaning and contribution logs
 ```
 

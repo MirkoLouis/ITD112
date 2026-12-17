@@ -2,8 +2,8 @@
 
 One row per piece of work, oldest first. Repository work links its pull
 request; work done in the project plan document (concept paper, slide
-outlines, paper) or in person (presentations) has no pull request. This
-log is the source of Appendix E of the paper.
+outlines, paper) or in presentations (live or recorded) has no pull
+request. This log is the source of Appendix E of the paper.
 
 | Date | Task ID | Member(s) | What was done | PR link |
 |---|---|---|---|---|
@@ -39,6 +39,14 @@ log is the source of Appendix E of the paper.
 | Before 2026-12-11 | T06 | Yisha, Darsan, Kate | Built the concept presentation slides from the outline | — |
 | 2026-12-11 | T06 | Mark, Rayan, Jethro, Aguam | Presented the concept presentation to the ITD112 instructor; Aguam brought the laptop it was presented from | — |
 | 2026-12-13 | T23 | Mark | Appendix E contribution table; manuscript review and formatting fixes | — |
+| By 2026-12-17 | T25 | Aguam | Presented the Overview, Dataset and Exploratory Data Analysis in the recorded final presentation | — |
+| By 2026-12-17 | T25 | Kate | Presented the Data Preparation in the recorded final presentation | — |
+| By 2026-12-17 | T25 | Rayan | Presented the Scatterplot and Line Plot in the recorded final presentation | — |
+| By 2026-12-17 | T25 | Yisha | Presented the Heatmap in the recorded final presentation | — |
+| By 2026-12-17 | T25 | Darsan | Presented the Cluster Map and R versus Python comparison in the recorded final presentation | — |
+| By 2026-12-17 | T25 | Mark | Presented the Predictive Model in the recorded final presentation | — |
+| By 2026-12-17 | T25 | Jethro | Presented the Findings and References in the recorded final presentation | — |
+| 2026-12-17 | T23 | Mark | Final paper exported to PDF and added to `paper/` | — |
 | Throughout | Review | Darsan, Yisha, Kate, Rayan, Jethro, Aguam | Reviewed, tested and proofread the project outputs | — |
 
 A generative AI assistant (Claude, by Anthropic) was used under the
