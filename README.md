@@ -2,6 +2,21 @@
 
 ITD112 Activity and Project Repository: every laboratory exercise and project for the course, one folder each.
 
+
+## Group Members
+
+| No. | Name | Role |
+|:---:|------|------|
+| 1 | Mark Leo Bagood | Team Leader |
+| 2 | Kate Nikolle Galucan | Member
+| 3 | Darsan Genn Lumindas | Member |
+| 4 | Aguam Macarambon III | Member |
+| 5 | Jethro Marata | Member |
+| 6 | Mohammad Rayan Mustapha| Member |
+| 7 | Yisha Villarin | Member |
+
+
+
 | # | Activity | Stack | Location |
 |---|---|---|---|
 | Lab 1 | Integrating Soil and Weather APIs | Python, Streamlit, SoilGrids v2.0, Open-Meteo | [`api-app/`](api-app/) |
